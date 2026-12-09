@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
+import "./Wishlist.css";
 
 const API = "http://localhost:3000/api/wishlist";
 
@@ -89,46 +90,54 @@ function Wishlist() {
     return <Navigate to="/login" />;
   }
 
-  const cardStyle = {
-    border: "1px solid #ccc",
-    borderRadius: "8px",
-    padding: "1rem",
-    flex: "1 1 200px",
-    maxWidth: "280px",
-  };
-
   return (
-    <div style={{ padding: "1rem", maxWidth: "900px", margin: "0 auto" }}>
-      <h2>Saved items</h2>
+    <div className="wishlist-page">
+      <h2 className="wishlist-title">Saved items</h2>
 
-      {message && <p style={{ color: "red" }}>{message}</p>}
+      {message && <p className="wishlist-error">{message}</p>}
       {loading && <p>Loading...</p>}
-      {!loading && saved.length === 0 && <p>You have no saved items yet.</p>}
+      {!loading && saved.length === 0 && (
+        <p className="wishlist-empty">You have no saved items yet.</p>
+      )}
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <div className="wishlist-grid">
         {saved.map((product) => (
-          <div key={product._id} style={cardStyle}>
+          <div key={product._id} className="wishlist-card">
             <h3>{product.title}</h3>
-            <p>{product.price} EGP</p>
-            <p>{product.category}</p>
-            <button onClick={() => handleRemove(product._id)}>Remove</button>
+            <p className="wishlist-price">{product.price} EGP</p>
+            <p className="wishlist-category">{product.category}</p>
+            <button
+              className="wishlist-btn wishlist-btn-remove"
+              onClick={() => handleRemove(product._id)}
+            >
+              Remove
+            </button>
           </div>
         ))}
       </div>
 
-      <h2 style={{ marginTop: "2rem" }}>Products you can save</h2>
-      {!loading && allProducts.length === 0 && <p>No products available yet.</p>}
+      <h2 className="wishlist-title">Products you can save</h2>
+      {!loading && allProducts.length === 0 && (
+        <p className="wishlist-empty">No products available yet.</p>
+      )}
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <div className="wishlist-grid">
         {allProducts.map((product) => (
-          <div key={product._id} style={cardStyle}>
+          <div key={product._id} className="wishlist-card">
             <h3>{product.title}</h3>
-            <p>{product.price} EGP</p>
-            <p>{product.category}</p>
+            <p className="wishlist-price">{product.price} EGP</p>
+            <p className="wishlist-category">{product.category}</p>
             {isSaved(product._id) ? (
-              <button disabled>Saved</button>
+              <button className="wishlist-btn" disabled>
+                Saved
+              </button>
             ) : (
-              <button onClick={() => handleSave(product._id)}>Save</button>
+              <button
+                className="wishlist-btn"
+                onClick={() => handleSave(product._id)}
+              >
+                Save
+              </button>
             )}
           </div>
         ))}
