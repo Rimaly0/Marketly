@@ -1,6 +1,16 @@
 const mongoose = require("mongoose");
 const Wishlist = require("../models/Wishlist");
-require("../models/Product"); // registers the Product model so populate works
+const Product = require("../models/Product");
+
+// GET /api/wishlist/products - lists products so the user can pick ones to save
+const getProducts = async (req, res) => {
+  try {
+    const products = await Product.find().sort({ createdAt: -1 });
+    res.status(200).json(products);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
 
 // GET /api/wishlist - returns my saved products (creates an empty wishlist if I have none)
 const getWishlist = async (req, res) => {
@@ -62,4 +72,4 @@ const removeFromWishlist = async (req, res) => {
   }
 };
 
-module.exports = { getWishlist, addToWishlist, removeFromWishlist };
+module.exports = { getProducts, getWishlist, addToWishlist, removeFromWishlist };
