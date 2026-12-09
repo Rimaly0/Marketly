@@ -26,6 +26,8 @@ function Header() {
       {/* If there is a token the user is logged in, so show their name and Logout */}
       {token ? (
         <>
+          {/* My listings (use case 2) */}
+          <Link to="/my-listings">My listings</Link>
           {/* Wishlist (use case 6) */}
           <Link to="/wishlist">Saved items</Link>
           <span>Hello, {userName}</span>
