@@ -13,6 +13,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", require("./routes/authRoutes"));
+// My listings routes (use case 2)
+app.use("/api/listings", require("./routes/listingRoutes"));
 
 const PORT = process.env.PORT || 3000;
 
