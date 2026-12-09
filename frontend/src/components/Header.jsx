@@ -26,6 +26,8 @@ function Header() {
       {/* If there is a token the user is logged in, so show their name and Logout */}
       {token ? (
         <>
+          {/* Wishlist (use case 6) */}
+          <Link to="/wishlist">Saved items</Link>
           <span>Hello, {userName}</span>
           <button onClick={handleLogout}>Logout</button>
         </>
