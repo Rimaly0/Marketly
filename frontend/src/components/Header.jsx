@@ -23,9 +23,13 @@ function Header() {
   return (
     <header style={{ display: "flex", gap: "16px", padding: "12px" }}>
       <Link to="/">Marketly</Link>
+      {/* Browse (use case 3): anyone can look at products */}
+      <Link to="/browse">Browse</Link>
       {/* If there is a token the user is logged in, so show their name and Logout */}
       {token ? (
         <>
+          {/* Cart (use case 3) */}
+          <Link to="/cart">Cart</Link>
           {/* My listings (use case 2) */}
           <Link to="/my-listings">My listings</Link>
           {/* Wishlist (use case 6) */}

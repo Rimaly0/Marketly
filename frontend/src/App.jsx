@@ -6,6 +6,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Wishlist from "./pages/Wishlist";
 import MyListings from "./pages/MyListings";
+import Browse from "./pages/Browse";
+import Cart from "./pages/Cart";
+import OrderConfirmation from "./pages/OrderConfirmation";
 
 function App() {
   return (
@@ -21,6 +24,10 @@ function App() {
         <Route path="/wishlist" element={<Wishlist />} />
         {/* My listings (use case 2) */}
         <Route path="/my-listings" element={<MyListings />} />
+        {/* Browse, cart and checkout (use case 3) */}
+        <Route path="/browse" element={<Browse />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/order-confirmation" element={<OrderConfirmation />} />
       </Routes>
     </BrowserRouter>
   );
