@@ -17,6 +17,8 @@ app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/listings", require("./routes/listingRoutes"));
 // Wishlist routes (use case 6)
 app.use("/api/wishlist", require("./routes/wishlistRoutes"));
+// Browse products (use case 3)
+app.use("/api/products", require("./routes/productRoutes"));
 
 const PORT = process.env.PORT || 3000;
 
