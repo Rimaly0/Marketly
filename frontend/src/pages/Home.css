@@ -1,0 +1,94 @@
+.home-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 48px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3949ab, #5c6bc0);
+  color: #fff;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: 2.75rem;
+}
+
+.home-tagline {
+  margin: 8px 0 24px;
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+.home-welcome {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.home-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #fff;
+  color: #3949ab;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.home-heading {
+  margin: 32px 0 12px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.home-card {
+  display: block;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #222;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  text-decoration: none;
+}
+
+a.home-card:hover {
+  border-color: #3949ab;
+  box-shadow: 0 4px 12px rgba(57, 73, 171, 0.2);
+}
+
+.home-card h3 {
+  margin: 0 0 6px;
+  color: #3949ab;
+}
+
+.home-card p {
+  margin: 0;
+  color: #555;
+}
+
+/* Kept off-screen but still in the page */
+.home-hidden {
+  position: absolute;
+  left: -9999px;
+}
