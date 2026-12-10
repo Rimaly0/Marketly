@@ -23,6 +23,7 @@ app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/cart", require("./routes/cartRoutes"));
 // Checkout route (use case 3)
 app.use("/api/checkout", require("./routes/checkoutRoutes"));
+app.use("/api/orders", require("./routes/orderRoutes"));
 
 const PORT = process.env.PORT || 3000;
 

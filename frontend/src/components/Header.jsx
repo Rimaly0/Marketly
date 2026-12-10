@@ -32,6 +32,8 @@ function Header() {
           <Link to="/cart">Cart</Link>
           {/* My listings (use case 2) */}
           <Link to="/my-listings">My listings</Link>
+          {/* Orders (use case 4) */}
+          <Link to="/orders">Orders</Link>
           {/* Wishlist (use case 6) */}
           <Link to="/wishlist">Saved items</Link>
           <span>Hello, {userName}</span>

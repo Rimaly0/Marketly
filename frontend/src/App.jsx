@@ -9,6 +9,8 @@ import MyListings from "./pages/MyListings";
 import Browse from "./pages/Browse";
 import Cart from "./pages/Cart";
 import OrderConfirmation from "./pages/OrderConfirmation";
+// Orders page (use case 4)
+import Orders from "./pages/Orders";
 
 function App() {
   return (
@@ -28,6 +30,8 @@ function App() {
         <Route path="/browse" element={<Browse />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
+        {/* Manage incoming orders (use case 4) */}
+        <Route path="/orders" element={<Orders />} />
       </Routes>
     </BrowserRouter>
   );
